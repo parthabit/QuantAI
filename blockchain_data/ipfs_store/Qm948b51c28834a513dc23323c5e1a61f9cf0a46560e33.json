@@ -1,0 +1,40 @@
+{
+  "stock": "Wipro",
+  "ticker": "WIPRO.NS",
+  "block_record": {
+    "Stock": "Wipro",
+    "Actual": 176.08,
+    "Predicted": 176.53,
+    "TrustScore": 0.948,
+    "Secure_Cipher": "U1RPQ0s6V2lwcm98UFJJQ0U6MTc2LjUzfFRSVVNUOjAuOTQ4MA==",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.6494,
+  "smart_contract": {
+    "TxIndex": 0,
+    "Timestamp": "2026-07-04 12:40:26",
+    "Stock": "Wipro",
+    "Predicted": 176.53,
+    "Actual": 176.08,
+    "Error_Pct": 0.26,
+    "Reputation_At_Submit": 0.6494,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Prev_Hash": "GENESIS",
+    "Block_Hash": "38e1b5c9d6bc91e7ad0d61677636a63262aba566fc91afb1ef1f15a5e44f7517"
+  },
+  "trust_intelligence": {
+    "Node": "Wipro",
+    "Timestamp": "2026-07-04 12:40:26",
+    "Error_Pct": 0.2158,
+    "Consistency": 0.5,
+    "Anomaly": 0.0,
+    "Reputation": 0.6494,
+    "Trust_Intelligence_Score": 0.7165,
+    "Weight_Consistency": 0.3268,
+    "Weight_Anomaly": 0.3464,
+    "Weight_Reputation": 0.3268
+  },
+  "manipulation_alerts": []
+}

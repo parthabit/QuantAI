@@ -1,0 +1,22 @@
+# Core project (unchanged requirements)
+yfinance
+pandas
+numpy
+matplotlib
+scikit-learn
+tensorflow          # provides keras (Sequential, LSTM, Dense, Input, Dropout, Bidirectional)
+openpyxl
+cryptography
+feedparser
+nltk
+transformers
+torch                # required by transformers' FinBERT pipeline (framework="pt")
+psutil
+
+# New: comparison models
+statsmodels          # ARIMA
+
+# Optional: only used if you have a real local IPFS daemon running.
+# The project works perfectly without this - it will automatically use
+# the built-in simulated IPFS storage instead.
+# ipfshttpclient

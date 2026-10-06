@@ -1,0 +1,41 @@
+{
+  "stock": "Oracle Fin",
+  "ticker": "OFSS.NS",
+  "block_record": {
+    "Stock": "Oracle Fin",
+    "Actual": 10482.0,
+    "Predicted": 10451.73,
+    "TrustScore": 9.34,
+    "Secure_Cipher": "U1RPQ0s6T3JhY2xlIEZpbnxQUklDRToxMDQ1MS43M3xUUlVTVDo5LjM0LzEw",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9063,
+  "smart_contract": {
+    "TxIndex": 53,
+    "Timestamp": "2026-10-06 19:14:57",
+    "Stock": "Oracle Fin",
+    "Predicted": 10451.73,
+    "Actual": 10482.0,
+    "Error_Pct": 0.29,
+    "Reputation_At_Submit": 0.9063,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "be08cea452264eefe9ece8299f98a7346593f6fff39eaa21cebe881bd03e9255",
+    "Prev_Hash": "fd655dc3db41fb0c2f397c8cc9bf100531bc7f979abd1c88f7b04ab3d8e0d363",
+    "Block_Hash": "e54c93c5beb04f630fbe50d313007685fd9396f9b87210586c362e211dff3da2"
+  },
+  "trust_intelligence": {
+    "Node": "Oracle Fin",
+    "Timestamp": "2026-10-06 19:14:57",
+    "Error_Pct": 0.4035,
+    "Consistency": 0.931,
+    "Anomaly": 0.4053,
+    "Reputation": 0.9063,
+    "Trust_Intelligence_Score": 0.7792,
+    "Weight_Consistency": 0.4203,
+    "Weight_Anomaly": 0.4318,
+    "Weight_Reputation": 0.1479
+  },
+  "manipulation_alerts": []
+}
