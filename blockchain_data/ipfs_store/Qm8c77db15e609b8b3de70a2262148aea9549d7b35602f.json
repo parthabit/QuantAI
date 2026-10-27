@@ -1,0 +1,41 @@
+{
+  "stock": "Sasken",
+  "ticker": "SASKEN.NS",
+  "block_record": {
+    "Stock": "Sasken",
+    "Actual": 1717.2,
+    "Predicted": 1717.48,
+    "TrustScore": 8.81,
+    "Secure_Cipher": "U1RPQ0s6U2Fza2VufFBSSUNFOjE3MTcuNDh8VFJVU1Q6OC44MS8xMA==",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9554,
+  "smart_contract": {
+    "TxIndex": 220,
+    "Timestamp": "2026-10-22 17:59:14",
+    "Stock": "Sasken",
+    "Predicted": 1717.48,
+    "Actual": 1717.2,
+    "Error_Pct": 0.02,
+    "Reputation_At_Submit": 0.9554,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "74c666f0048e7492a0718566f67f4aa0ce709f827e511e82d741018a78a4d594",
+    "Prev_Hash": "9787c6ad64b89e277216a3896f88bb98013048344297fa86b36474fd83359a6d",
+    "Block_Hash": "df47d53ec2f89f3411655bcee845844b3ee0298ecd09a844aa647f9951b3a720"
+  },
+  "trust_intelligence": {
+    "Node": "Sasken",
+    "Timestamp": "2026-10-22 17:59:14",
+    "Error_Pct": 5.9454,
+    "Consistency": 0.9144,
+    "Anomaly": 0.4369,
+    "Reputation": 0.9554,
+    "Trust_Intelligence_Score": 0.9293,
+    "Weight_Consistency": 0.1032,
+    "Weight_Anomaly": 0.0545,
+    "Weight_Reputation": 0.8423
+  },
+  "manipulation_alerts": []
+}

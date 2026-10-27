@@ -1,0 +1,47 @@
+{
+  "stock": "Wipro",
+  "ticker": "WIPRO.NS",
+  "block_record": {
+    "Stock": "Wipro",
+    "Actual": 184.4,
+    "Predicted": 183.53,
+    "TrustScore": 8.88,
+    "Secure_Cipher": "U1RPQ0s6V2lwcm98UFJJQ0U6MTgzLjUzfFRSVVNUOjguODgvMTA=",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9638,
+  "smart_contract": {
+    "TxIndex": 154,
+    "Timestamp": "2026-10-16 20:24:26",
+    "Stock": "Wipro",
+    "Predicted": 183.53,
+    "Actual": 184.4,
+    "Error_Pct": 0.47,
+    "Reputation_At_Submit": 0.9638,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "86373f29c6a9dffed2debfba3438d4455e6306b48ab7f7f9d9869181d26757f8",
+    "Prev_Hash": "c41a6ca6fe4af3fff6c20fcf4232f6b27a52bffe2b2e3513b1c21c2f07035606",
+    "Block_Hash": "1c00430db15de9cc9387e02f7f610008e84ca134e932d22ea1ce35b333125ef6"
+  },
+  "trust_intelligence": {
+    "Node": "Wipro",
+    "Timestamp": "2026-10-16 20:24:26",
+    "Error_Pct": 5.8452,
+    "Consistency": 0.9436,
+    "Anomaly": 1.0,
+    "Reputation": 0.9638,
+    "Trust_Intelligence_Score": 0.8516,
+    "Weight_Consistency": 0.2919,
+    "Weight_Anomaly": 0.1084,
+    "Weight_Reputation": 0.5997
+  },
+  "manipulation_alerts": [
+    {
+      "type": "SPOOFING_ABNORMAL_PRICE_MOVE",
+      "severity": "MEDIUM",
+      "details": "Return z-score=3.02 (threshold 2.5)"
+    }
+  ]
+}

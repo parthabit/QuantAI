@@ -113,6 +113,7 @@ def update_trust_intelligence(node_id: str, actual_price: float, predicted_price
         "Weight_Reputation": weights["reputation"],
     }
 
+
     if os.path.exists(TRUST_LOG):
         df = pd.read_csv(TRUST_LOG)
         df.loc[len(df)] = record

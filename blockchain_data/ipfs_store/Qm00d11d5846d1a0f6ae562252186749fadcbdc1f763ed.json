@@ -1,0 +1,41 @@
+{
+  "stock": "LTIMindtree",
+  "ticker": "LTM.NS",
+  "block_record": {
+    "Stock": "LTIMindtree",
+    "Actual": 3915.0,
+    "Predicted": 3913.51,
+    "TrustScore": 9.33,
+    "Secure_Cipher": "U1RPQ0s6TFRJTWluZHRyZWV8UFJJQ0U6MzkxMy41MXxUUlVTVDo5LjMzLzEw",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9524,
+  "smart_contract": {
+    "TxIndex": 75,
+    "Timestamp": "2026-10-08 17:27:47",
+    "Stock": "LTIMindtree",
+    "Predicted": 3913.51,
+    "Actual": 3915.0,
+    "Error_Pct": 0.04,
+    "Reputation_At_Submit": 0.9524,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "df0e027ddee5122440ba18caf8cbc823c45879eece0f44f63f48585c33f2b010",
+    "Prev_Hash": "e1f94d358b074d7035f0ee5701e86f57b2505c8ce8690c2c244e4cd1f7b66975",
+    "Block_Hash": "0ee50fed305da30fe19ce832838f4a79d06c4214436aec7c0ea5a1d970bc5ca1"
+  },
+  "trust_intelligence": {
+    "Node": "LTIMindtree",
+    "Timestamp": "2026-10-08 17:27:47",
+    "Error_Pct": 0.4026,
+    "Consistency": 0.9882,
+    "Anomaly": 0.5868,
+    "Reputation": 0.9524,
+    "Trust_Intelligence_Score": 0.7792,
+    "Weight_Consistency": 0.5234,
+    "Weight_Anomaly": 0.3483,
+    "Weight_Reputation": 0.1282
+  },
+  "manipulation_alerts": []
+}

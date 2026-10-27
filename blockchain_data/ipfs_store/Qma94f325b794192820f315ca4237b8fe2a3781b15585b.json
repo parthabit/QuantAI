@@ -1,0 +1,47 @@
+{
+  "stock": "Persistent",
+  "ticker": "PERSISTENT.NS",
+  "block_record": {
+    "Stock": "Persistent",
+    "Actual": 5468.0,
+    "Predicted": 5462.48,
+    "TrustScore": 9.22,
+    "Secure_Cipher": "U1RPQ0s6UGVyc2lzdGVudHxQUklDRTo1NDYyLjQ4fFRSVVNUOjkuMjIvMTA=",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9643,
+  "smart_contract": {
+    "TxIndex": 86,
+    "Timestamp": "2026-10-08 23:31:34",
+    "Stock": "Persistent",
+    "Predicted": 5462.48,
+    "Actual": 5468.0,
+    "Error_Pct": 0.1,
+    "Reputation_At_Submit": 0.9643,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "0853644a2ebe6c344c827625a05ea805606af75ffd5ccfba12041f036cf16fa5",
+    "Prev_Hash": "3c439e53a3e8f56304beb20b8f29045ea5518fe554ebddc2fa3514eed685546a",
+    "Block_Hash": "766aa77a1c2a783bfc6ca334bd895a6cda74ebab3c29cd49e933a0b9febea8c8"
+  },
+  "trust_intelligence": {
+    "Node": "Persistent",
+    "Timestamp": "2026-10-08 23:31:34",
+    "Error_Pct": 0.5799,
+    "Consistency": 0.9498,
+    "Anomaly": 0.1988,
+    "Reputation": 0.9643,
+    "Trust_Intelligence_Score": 0.9104,
+    "Weight_Consistency": 0.4893,
+    "Weight_Anomaly": 0.2802,
+    "Weight_Reputation": 0.2305
+  },
+  "manipulation_alerts": [
+    {
+      "type": "SENTIMENT_ATTACK_SUSPECTED",
+      "severity": "MEDIUM",
+      "details": "Sentiment z-score=2.90 with negligible matching price move (0.71%)"
+    }
+  ]
+}

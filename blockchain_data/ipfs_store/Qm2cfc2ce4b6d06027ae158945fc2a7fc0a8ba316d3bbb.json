@@ -1,0 +1,41 @@
+{
+  "stock": "Tech Mahindra",
+  "ticker": "TECHM.NS",
+  "block_record": {
+    "Stock": "Tech Mahindra",
+    "Actual": 1514.1,
+    "Predicted": 1513.49,
+    "TrustScore": 9.39,
+    "Secure_Cipher": "U1RPQ0s6VGVjaCBNYWhpbmRyYXxQUklDRToxNTEzLjQ5fFRSVVNUOjkuMzkvMTA=",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9502,
+  "smart_contract": {
+    "TxIndex": 95,
+    "Timestamp": "2026-10-09 23:37:42",
+    "Stock": "Tech Mahindra",
+    "Predicted": 1513.49,
+    "Actual": 1514.1,
+    "Error_Pct": 0.04,
+    "Reputation_At_Submit": 0.9502,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "1140d5bd172504335306bfd4a3cb0356fc1bc35a729b177e2a31b22ba359e75e",
+    "Prev_Hash": "4a430daadb705a75d48f506bb100cd752bf3e05ba878bd26dfbe72694c88606a",
+    "Block_Hash": "52acc854bae2669ae8a5f23931f24b598837a5fe7ee01685bc22b2a53d7e0664"
+  },
+  "trust_intelligence": {
+    "Node": "Tech Mahindra",
+    "Timestamp": "2026-10-09 23:37:42",
+    "Error_Pct": 1.1846,
+    "Consistency": 0.9572,
+    "Anomaly": 0.053,
+    "Reputation": 0.9502,
+    "Trust_Intelligence_Score": 0.9533,
+    "Weight_Consistency": 0.556,
+    "Weight_Anomaly": 0.2343,
+    "Weight_Reputation": 0.2097
+  },
+  "manipulation_alerts": []
+}
