@@ -71,3 +71,6 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-10-28 22:07:50,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"14.03% run-up over 30 days, followed by a reversal"
 2026-10-28 22:11:30,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"7.28% run-up over 30 days, followed by a reversal"
 2026-10-28 22:12:59,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.86% run-up over 30 days, followed by a reversal"
+2026-10-29 21:10:41,TCS,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=2.58 with negligible matching price move (0.73%)
+2026-10-29 21:12:21,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"13.36% run-up over 30 days, followed by a reversal"
+2026-10-29 21:15:20,Birlasoft,SPOOFING_ABNORMAL_PRICE_MOVE,MEDIUM,Return z-score=3.39 (threshold 2.5)
