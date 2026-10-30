@@ -1,0 +1,41 @@
+{
+  "stock": "Persistent",
+  "ticker": "PERSISTENT.NS",
+  "block_record": {
+    "Stock": "Persistent",
+    "Actual": 6048.0,
+    "Predicted": 6049.6,
+    "TrustScore": 9.34,
+    "Secure_Cipher": "U1RPQ0s6UGVyc2lzdGVudHxQUklDRTo2MDQ5LjYwfFRSVVNUOjkuMzQvMTA=",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9858,
+  "smart_contract": {
+    "TxIndex": 290,
+    "Timestamp": "2026-10-30 21:47:02",
+    "Stock": "Persistent",
+    "Predicted": 6049.6,
+    "Actual": 6048.0,
+    "Error_Pct": 0.03,
+    "Reputation_At_Submit": 0.9858,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "4b04922b5a5021a4981cb52291fe3ae73938ab7f0c8540b275b96548c53ee371",
+    "Prev_Hash": "49867fdb33a45cbcf51bd20b2ea2b2e1e2e032ded53e5e2e33d1fea903817623",
+    "Block_Hash": "7c20abfcbdc232f0f36ec4b3aa8d3d4366d74df8b393b2baf32d3d2e8fa91de9"
+  },
+  "trust_intelligence": {
+    "Node": "Persistent",
+    "Timestamp": "2026-10-30 21:47:02",
+    "Error_Pct": 2.7812,
+    "Consistency": 0.9529,
+    "Anomaly": 0.5404,
+    "Reputation": 0.9858,
+    "Trust_Intelligence_Score": 0.9775,
+    "Weight_Consistency": 0.0259,
+    "Weight_Anomaly": 0.0138,
+    "Weight_Reputation": 0.9603
+  },
+  "manipulation_alerts": []
+}
