@@ -1,0 +1,41 @@
+{
+  "stock": "Policy Bazaar",
+  "ticker": "POLICYBZR.NS",
+  "block_record": {
+    "Stock": "Policy Bazaar",
+    "Actual": 967.0,
+    "Predicted": 967.06,
+    "TrustScore": 8.0,
+    "Secure_Cipher": "U1RPQ0s6UG9saWN5IEJhemFhcnxQUklDRTo5NjcuMDZ8VFJVU1Q6OC4wMC8xMA==",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.982,
+  "smart_contract": {
+    "TxIndex": 352,
+    "Timestamp": "2026-11-06 22:53:37",
+    "Stock": "Policy Bazaar",
+    "Predicted": 967.06,
+    "Actual": 967.0,
+    "Error_Pct": 0.01,
+    "Reputation_At_Submit": 0.982,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "d01ce86bff498d551d49b27bde540c626d57e8e001454f4609f7b77a48d9e588",
+    "Prev_Hash": "cd328c174e1cdf6451da04010c9f4e407b0fb772c1823a5b63a0413c4184ffdb",
+    "Block_Hash": "787d018226505a4203ce592b536126fd60c305e9bb2e3739edc927d8b77dc72d"
+  },
+  "trust_intelligence": {
+    "Node": "Policy Bazaar",
+    "Timestamp": "2026-11-06 22:53:37",
+    "Error_Pct": 0.5314,
+    "Consistency": 0.9053,
+    "Anomaly": 0.3191,
+    "Reputation": 0.982,
+    "Trust_Intelligence_Score": 0.9742,
+    "Weight_Consistency": 0.0525,
+    "Weight_Anomaly": 0.0121,
+    "Weight_Reputation": 0.9355
+  },
+  "manipulation_alerts": []
+}

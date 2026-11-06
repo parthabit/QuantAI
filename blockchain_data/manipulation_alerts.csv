@@ -91,3 +91,6 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-04 23:20:13,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"14.52% run-up over 30 days, followed by a reversal"
 2026-11-04 23:22:06,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.74% run-up over 30 days, followed by a reversal"
 2026-11-04 23:25:22,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"13.55% run-up over 30 days, followed by a reversal"
+2026-11-06 22:24:04,Wipro,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"20.72% run-up over 30 days, followed by a reversal"
+2026-11-06 22:42:47,LTIMindtree,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.25% run-up over 30 days, followed by a reversal"
+2026-11-06 22:47:36,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"12.69% run-up over 30 days, followed by a reversal"
