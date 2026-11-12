@@ -110,3 +110,8 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-11 18:01:26,LTIMindtree,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"7.34% run-up over 30 days, followed by a reversal"
 2026-11-11 18:01:47,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.72% run-up over 30 days, followed by a reversal"
 2026-11-11 18:06:09,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"20.44% run-up over 30 days, followed by a reversal"
+2026-11-12 23:16:16,TCS,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"19.11% run-up over 30 days, followed by a reversal"
+2026-11-12 23:16:40,HCL Tech,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"12.26% run-up over 30 days, followed by a reversal"
+2026-11-12 23:16:58,Infosys,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.80% run-up over 30 days, followed by a reversal"
+2026-11-12 23:17:35,Wipro,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"23.79% run-up over 30 days, followed by a reversal"
+2026-11-12 23:21:47,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"16.40% run-up over 30 days, followed by a reversal"
