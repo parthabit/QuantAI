@@ -125,3 +125,9 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-13 23:39:42,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.85% run-up over 30 days, followed by a reversal"
 2026-11-13 23:43:08,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"7.80% run-up over 30 days, followed by a reversal"
 2026-11-13 23:43:58,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"19.49% run-up over 30 days, followed by a reversal"
+2026-11-16 22:44:30,TCS,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.90% run-up over 30 days, followed by a reversal"
+2026-11-16 23:08:31,Wipro,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"21.46% run-up over 30 days, followed by a reversal"
+2026-11-16 23:08:31,Wipro,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=2.83 with negligible matching price move (0.54%)
+2026-11-16 23:18:32,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.39% run-up over 30 days, followed by a reversal"
+2026-11-16 23:19:17,Policy Bazaar,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"10.33% run-up over 30 days, followed by a reversal"
+2026-11-16 23:20:40,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"16.63% run-up over 30 days, followed by a reversal"
