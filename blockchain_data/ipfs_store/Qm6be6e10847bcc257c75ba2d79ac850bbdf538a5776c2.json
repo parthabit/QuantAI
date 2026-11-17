@@ -1,0 +1,47 @@
+{
+  "stock": "HCL Tech",
+  "ticker": "HCLTECH.NS",
+  "block_record": {
+    "Stock": "HCL Tech",
+    "Actual": 1355.7,
+    "Predicted": 1353.75,
+    "TrustScore": 9.34,
+    "Secure_Cipher": "U1RPQ0s6SENMIFRlY2h8UFJJQ0U6MTM1My43NXxUUlVTVDo5LjM0LzEw",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9864,
+  "smart_contract": {
+    "TxIndex": 431,
+    "Timestamp": "2026-11-17 22:41:09",
+    "Stock": "HCL Tech",
+    "Predicted": 1353.75,
+    "Actual": 1355.7,
+    "Error_Pct": 0.14,
+    "Reputation_At_Submit": 0.9864,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "191de0b8c5e217918ce4bf91e12a022846fd18a910384120da5b1a597a71f235",
+    "Prev_Hash": "833ebb9acd521472a3d069a2196df0cc8e510c80fc5c103e2a28708828cc86a6",
+    "Block_Hash": "a9296464044974a01e856c17f03c98f7e10363c7b4db1e6518b7e5c44cc38f4a"
+  },
+  "trust_intelligence": {
+    "Node": "HCL Tech",
+    "Timestamp": "2026-11-17 22:41:09",
+    "Error_Pct": 1.9402,
+    "Consistency": 0.9625,
+    "Anomaly": 0.3217,
+    "Reputation": 0.9864,
+    "Trust_Intelligence_Score": 0.9797,
+    "Weight_Consistency": 0.0219,
+    "Weight_Anomaly": 0.02,
+    "Weight_Reputation": 0.9581
+  },
+  "manipulation_alerts": [
+    {
+      "type": "PUMP_AND_DUMP_SUSPECTED",
+      "severity": "MEDIUM",
+      "details": "12.80% run-up over 30 days, followed by a reversal"
+    }
+  ]
+}
