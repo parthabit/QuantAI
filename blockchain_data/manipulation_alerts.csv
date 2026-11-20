@@ -153,3 +153,5 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-20 00:04:17,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.55% run-up over 30 days, followed by a reversal"
 2026-11-20 00:10:03,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.30% run-up over 30 days, followed by a reversal"
 2026-11-20 00:11:29,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"7.48% run-up over 30 days, followed by a reversal"
+2026-11-20 22:40:00,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.39% run-up over 30 days, followed by a reversal"
+2026-11-20 22:40:13,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.05% run-up over 30 days, followed by a reversal"
