@@ -237,7 +237,7 @@ while True:
             "Trust_Level": round(score / 10, 4), "Trust_Score_10": round(score, 2),
             "Direction_Acc": round(mt["Direction_Acc"], 2), "Naive_MAPE": round(mt["Naive_MAPE"], 4)}
     pp = os.path.join(base_path, "reports", "system_performance_report.csv")
-    try:
+    try: 
         df_p = pd.DataFrame([perf])
         if os.path.exists(pp):
             df_p = pd.concat([pd.read_csv(pp), df_p], ignore_index=True)   # keeps history, adds new columns
