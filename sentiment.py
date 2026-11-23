@@ -801,9 +801,32 @@ def init_db(path: str) -> sqlite3.Connection:
     cols = ",\n  ".join('"%s" %s' % (c, "TEXT PRIMARY KEY" if c == "id" else "TEXT")
                         for c in HEADLINE_COLUMNS)
     con.execute("CREATE TABLE IF NOT EXISTS headlines (\n  %s\n)" % cols)
+    existing = {row[1] for row in con.execute("PRAGMA table_info(headlines)")}
+    for column in HEADLINE_COLUMNS:
+        if column not in existing:
+            con.execute('ALTER TABLE headlines ADD COLUMN "%s" TEXT' % column)
     con.execute("CREATE INDEX IF NOT EXISTS ix_td ON headlines(trading_date, ticker)")
     con.commit()
     return con
+
+
+def import_csv_headlines(con: sqlite3.Connection, path: str) -> int:
+    if not os.path.exists(path):
+        return 0
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    for column in HEADLINE_COLUMNS:
+        if column not in frame.columns:
+            frame[column] = None
+    frame = frame[HEADLINE_COLUMNS]
+    placeholders = ",".join("?" * len(HEADLINE_COLUMNS))
+    columns = ",".join('"%s"' % column for column in HEADLINE_COLUMNS)
+    before = con.total_changes
+    con.executemany(
+        "INSERT OR IGNORE INTO headlines (%s) VALUES (%s)" % (columns, placeholders),
+        frame.itertuples(index=False, name=None),
+    )
+    con.commit()
+    return con.total_changes - before
 
 
 def upsert_headlines(con: sqlite3.Connection, rows: list[dict]) -> int:
@@ -844,9 +867,12 @@ class HeadlineStore:
         self.con = None
         try:
             self.con = init_db(db_path)
+            imported = import_csv_headlines(self.con, csv_path)
             self.mode = "sqlite"
+            if imported:
+                log.info("Imported %d CSV-only headlines into SQLite.", imported)
         except Exception as exc:                                # noqa: BLE001
-            log.warning("SQLite unavailable here (%s). Falling back to CSV store: %s",
+            log.warning("SQLite unavailable or migration failed (%s). Falling back to CSV store: %s",
                         exc, os.path.basename(csv_path))
             self.mode = "csv"
 

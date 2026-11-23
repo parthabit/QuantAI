@@ -1,0 +1,41 @@
+{
+  "stock": "TCS",
+  "ticker": "TCS.NS",
+  "block_record": {
+    "Stock": "TCS",
+    "Actual": 2460.0,
+    "Predicted": 2454.29,
+    "TrustScore": 9.45,
+    "Secure_Cipher": "U1RPQ0s6VENTfFBSSUNFOjI0NTQuMjl8VFJVU1Q6OS40NS8xMA==",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.976,
+  "smart_contract": {
+    "TxIndex": 491,
+    "Timestamp": "2026-11-23 21:12:47",
+    "Stock": "TCS",
+    "Predicted": 2454.29,
+    "Actual": 2460.0,
+    "Error_Pct": 0.23,
+    "Reputation_At_Submit": 0.976,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "c89fd98511b4812bef0dc4c87d09ae7e4d1de266730424c2a2857bcd08e3ab14",
+    "Prev_Hash": "78f213594b35e6a0df0c145112ad2605f10c5597c80ba9d4f8c61c9af823b542",
+    "Block_Hash": "6fbf0ec106dd13ac8074639b973b87bc3422b1cc004b9c69fbe1224b2e94288e"
+  },
+  "trust_intelligence": {
+    "Node": "TCS",
+    "Timestamp": "2026-11-23 21:12:47",
+    "Error_Pct": 3.5433,
+    "Consistency": 0.9513,
+    "Anomaly": 0.8097,
+    "Reputation": 0.976,
+    "Trust_Intelligence_Score": 0.9689,
+    "Weight_Consistency": 0.0793,
+    "Weight_Anomaly": 0.0064,
+    "Weight_Reputation": 0.9143
+  },
+  "manipulation_alerts": []
+}

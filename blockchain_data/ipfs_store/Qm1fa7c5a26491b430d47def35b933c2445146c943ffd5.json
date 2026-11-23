@@ -1,0 +1,41 @@
+{
+  "stock": "Quick Heal",
+  "ticker": "QUICKHEAL.NS",
+  "block_record": {
+    "Stock": "Quick Heal",
+    "Actual": 143.4,
+    "Predicted": 143.14,
+    "TrustScore": 8.77,
+    "Secure_Cipher": "U1RPQ0s6UXVpY2sgSGVhbHxQUklDRToxNDMuMTR8VFJVU1Q6OC43Ny8xMA==",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9878,
+  "smart_contract": {
+    "TxIndex": 501,
+    "Timestamp": "2026-11-23 21:22:48",
+    "Stock": "Quick Heal",
+    "Predicted": 143.14,
+    "Actual": 143.4,
+    "Error_Pct": 0.18,
+    "Reputation_At_Submit": 0.9878,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "40cee33aad9fa823e7d15cfb143de853f3c7a63700c0ec7c0668bff4de137972",
+    "Prev_Hash": "ec0e1a28051e39835cdecda65fe08975724bcc1b73cbbaa24d0135180121c040",
+    "Block_Hash": "0c15aa8fce96be76303cdfcc38eb54907aa6ac87ff722d0f4f8258c69ac39fbb"
+  },
+  "trust_intelligence": {
+    "Node": "Quick Heal",
+    "Timestamp": "2026-11-23 21:22:48",
+    "Error_Pct": 1.1429,
+    "Consistency": 0.9384,
+    "Anomaly": 0.0995,
+    "Reputation": 0.9878,
+    "Trust_Intelligence_Score": 0.9832,
+    "Weight_Consistency": 0.0825,
+    "Weight_Anomaly": 0.0054,
+    "Weight_Reputation": 0.9122
+  },
+  "manipulation_alerts": []
+}
