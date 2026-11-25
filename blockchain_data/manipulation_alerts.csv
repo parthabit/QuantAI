@@ -157,3 +157,5 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-20 22:40:13,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.05% run-up over 30 days, followed by a reversal"
 2026-11-21 23:20:34,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.39% run-up over 30 days, followed by a reversal"
 2026-11-21 23:20:51,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.05% run-up over 30 days, followed by a reversal"
+2026-11-25 20:45:32,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"18.51% run-up over 30 days, followed by a reversal"
+2026-11-25 20:46:08,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"9.68% run-up over 30 days, followed by a reversal"
