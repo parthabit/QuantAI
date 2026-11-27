@@ -160,3 +160,8 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-25 20:45:32,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"18.51% run-up over 30 days, followed by a reversal"
 2026-11-25 20:46:08,Birlasoft,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"9.68% run-up over 30 days, followed by a reversal"
 2026-11-26 21:40:02,HCL Tech,SPOOFING_ABNORMAL_PRICE_MOVE,MEDIUM,Return z-score=2.54 (threshold 2.5)
+2026-11-27 23:50:00,TCS,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.61% run-up over 30 days, followed by a reversal"
+2026-11-27 23:50:39,HCL Tech,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"7.32% run-up over 30 days, followed by a reversal"
+2026-11-27 23:51:53,Wipro,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"12.39% run-up over 30 days, followed by a reversal"
+2026-11-27 23:54:11,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.15% run-up over 30 days, followed by a reversal"
+2026-11-27 23:57:41,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.22% run-up over 30 days, followed by a reversal"
