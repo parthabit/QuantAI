@@ -165,3 +165,4 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-27 23:51:53,Wipro,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"12.39% run-up over 30 days, followed by a reversal"
 2026-11-27 23:54:11,Tech Mahindra,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"15.15% run-up over 30 days, followed by a reversal"
 2026-11-27 23:57:41,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"11.22% run-up over 30 days, followed by a reversal"
+2026-11-30 23:58:30,Policy Bazaar,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.54% run-up over 30 days, followed by a reversal"
