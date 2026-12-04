@@ -168,3 +168,4 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-11-30 23:58:30,Policy Bazaar,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"6.54% run-up over 30 days, followed by a reversal"
 2026-12-01 19:38:39,Persistent,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"9.56% run-up over 30 days, followed by a reversal"
 2026-12-03 23:21:37,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"17.83% run-up over 30 days, followed by a reversal"
+2026-12-05 01:37:06,Quick Heal,SPOOFING_ABNORMAL_PRICE_MOVE,MEDIUM,Return z-score=3.43 (threshold 2.5)
