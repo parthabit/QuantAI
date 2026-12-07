@@ -1,0 +1,41 @@
+{
+  "stock": "Birlasoft",
+  "ticker": "BSOFT.NS",
+  "block_record": {
+    "Stock": "Birlasoft",
+    "Actual": 301.25,
+    "Predicted": 300.24,
+    "TrustScore": 9.06,
+    "Secure_Cipher": "U1RPQ0s6QmlybGFzb2Z0fFBSSUNFOjMwMC4yNHxUUlVTVDo5LjA2LzEw",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9768,
+  "smart_contract": {
+    "TxIndex": 621,
+    "Timestamp": "2026-12-07 23:40:32",
+    "Stock": "Birlasoft",
+    "Predicted": 300.24,
+    "Actual": 301.25,
+    "Error_Pct": 0.34,
+    "Reputation_At_Submit": 0.9768,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "b79f0a626d240df40af7ae41764f97a2ad848499cb3797a07fc463d6b1e815df",
+    "Prev_Hash": "420fb9bbd5df7175aff42a29c5f2dfd2563fa9b97c5837acf7df66061eba2616",
+    "Block_Hash": "b2618c3cdcba6b28a542c2191d54fd8e09a44414ef256d48742283c4a3d1a0cb"
+  },
+  "trust_intelligence": {
+    "Node": "Birlasoft",
+    "Timestamp": "2026-12-07 23:40:32",
+    "Error_Pct": 5.1051,
+    "Consistency": 0.9708,
+    "Anomaly": 1.0,
+    "Reputation": 0.9768,
+    "Trust_Intelligence_Score": 0.9573,
+    "Weight_Consistency": 0.178,
+    "Weight_Anomaly": 0.0186,
+    "Weight_Reputation": 0.8033
+  },
+  "manipulation_alerts": []
+}
