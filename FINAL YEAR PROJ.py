@@ -172,6 +172,8 @@ while True:
     print(f"\nNext trading day ({target:%Y-%m-%d})")
     print(f"  Predicted          : ₹{res['next_pred']:.2f}  {arrow} {chg:+.2f}%")
     print(f"  80% likely range   : ₹{res['next_lo']:.2f} – ₹{res['next_hi']:.2f}")
+    print(f"  Validation winner  : {res['selected_model']} "
+          f"(validation MAPE {res['validation_mape']:.2f}%)")
     print(f"  Trust Score        : {score:.2f} / 10")
     for k, v in parts.items():
         print(f"      {k:<22}{v:>5.2f} / 10")
@@ -232,6 +234,8 @@ while True:
     mt = res["metrics"]
     perf = {"Timestamp": run_ts, "Stock": name, "Model_Type": model_type.upper(),
             "MAE": round(mt["MAE"], 4), "RMSE": round(mt["RMSE"], 4), "MAPE": round(mt["MAPE"], 4),
+            "Validation_Selected_Model": res["selected_model"],
+            "Validation_MAPE": round(res["validation_mape"], 4),
             "R2_Score": round(mt["R2"], 4), "Real_Accuracy": round(mt["Accuracy"], 4),
             "Computational_Latency_Sec": round(latency, 4), "Blockchain_Overhead_MS": 0.0,
             "Trust_Level": round(score / 10, 4), "Trust_Score_10": round(score, 2),
@@ -246,7 +250,7 @@ while True:
             plt.figure(figsize=(8, 5))
             plt.scatter(df_p["Computational_Latency_Sec"], df_p["Real_Accuracy"], alpha=0.7, label="Past Runs")
             plt.scatter(latency, mt["Accuracy"], s=120, label="Current Run")
-            plt.xlabel("Latency (seconds) ↓"); plt.ylabel("Real Accuracy (%) ↑")
+            plt.xlabel("Latency (seconds) ↓"); plt.ylabel("100-MAPE proxy (%) ↑")
             plt.title("Pareto Trade-off: Accuracy vs Latency"); plt.legend(); plt.grid(alpha=0.3)
             plt.savefig(os.path.join(plots, "pareto_tradeoff.png")); plt.close()
     except Exception as e:
@@ -254,7 +258,13 @@ while True:
 
     print("\n📊 RESEARCH METRICS (on unseen test days)")
     print(f"MAE {mt['MAE']:.2f} | RMSE {mt['RMSE']:.2f} | MAPE {mt['MAPE']:.2f}% "
-          f"(naive baseline {mt['Naive_MAPE']:.2f}%) | Accuracy {mt['Accuracy']:.2f}%")
-    print(f"Direction accuracy {mt['Direction_Acc']:.1f}% | 80%-band coverage {mt['Band_Coverage']:.1f}% | "
+          f"(no-change baseline {mt['Naive_MAPE']:.2f}%) | "
+          f"100-MAPE proxy {mt['Accuracy']:.2f}% (not directional accuracy)")
+    direction_accuracy = (
+        "N/A (no-change model selected)"
+        if not np.isfinite(mt["Direction_Acc"])
+        else f"{mt['Direction_Acc']:.1f}%"
+    )
+    print(f"Direction accuracy {direction_accuracy} | 80%-band coverage {mt['Band_Coverage']:.1f}% | "
           f"Latency {latency:.1f}s")
     print("\n" + "-" * 30)

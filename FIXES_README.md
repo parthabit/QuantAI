@@ -10,7 +10,7 @@
 
 ## What changed (files)
 - `live_data.py` (new): safe update/merge of real closes, live quote, market open/closed, per-company sentiment.
-- `predictor.py` (new): predicts next-day *return* (no leakage), LSTM + Ridge + naive ensemble, rolling 80% band, transparent 0-10 trust score.
+- `predictor.py`: predicts next-day *return* (no leakage), selects LSTM/Ridge/no-change by validation MAPE, refits the winner on all known labels for the next-day forecast, rolling 80% band, transparent 0-10 reliability score.
 - `Data_collector.py`: non-destructive. First run re-downloads full history once as real (unadjusted) prices.
 - `FINAL YEAR PROJ.py`: uses the above; shows live price, last close vs what the model predicted, next-day prediction + 80% range, trust breakdown; blockchain layer is called again.
 
@@ -28,3 +28,9 @@ offline, or the stored price disagrees with the exchange.
 With fresh data and sentiment it typically lands around 8.5-9.3. It is NOT forced above 9.
 Next-day stock moves are mostly noise: on this data the model's error (~1.5% MAPE) is about equal to the naive baseline and
 direction accuracy is ~50%. Treat the predicted price as a central estimate inside the shown range, not a certainty.
+
+The current model-selection change chooses the validation candidate with the lowest MAPE, then refits that candidate on all
+known labels before forecasting the next trading day. Test metrics remain measured on the untouched chronological holdout.
+The historical Dec 7, 2026 run was above 1% MAPE for all 12 current stock entries, so a sub-1% target cannot be promised;
+the model must be re-evaluated on fresh unseen dates after this change. `100 - MAPE` is a price-agreement proxy, not the
+probability of a correct prediction or directional hit rate.

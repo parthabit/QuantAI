@@ -170,3 +170,5 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-12-03 23:21:37,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"17.83% run-up over 30 days, followed by a reversal"
 2026-12-05 01:37:06,Quick Heal,SPOOFING_ABNORMAL_PRICE_MOVE,MEDIUM,Return z-score=3.43 (threshold 2.5)
 2026-12-07 23:40:14,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"16.71% run-up over 30 days, followed by a reversal"
+2026-12-08 23:10:11,Policy Bazaar,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"17.17% run-up over 30 days, followed by a reversal"
+2026-12-08 23:11:26,Quick Heal,SPOOFING_ABNORMAL_PRICE_MOVE,MEDIUM,Return z-score=3.46 (threshold 2.5)

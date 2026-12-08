@@ -196,7 +196,7 @@ MAE                 : 12.3456
 RMSE                : 15.6789
 MAPE                : 1.42%
 R² Score            : 0.9231
-Real Accuracy       : 98.58%
+100-MAPE proxy      : 98.58% (not directional accuracy)
 Trust Level         : 0.7842
 Latency             : 4.83s
 Security Overhead   : 0.31 ms
@@ -222,27 +222,27 @@ python comparison_models/run_comparison.py
 ```
 🚀 Benchmarking models for TCS (TCS.NS)...
 [1/4] Running ARIMA ...
-      Done. RMSE=42.11  Accuracy=96.20%
+      Done. RMSE=42.11  100-MAPE proxy=96.20%
 [2/4] Running plain LSTM ...
-      Done. RMSE=28.77  Accuracy=97.35%
+      Done. RMSE=28.77  100-MAPE proxy=97.35%
 [3/4] Running plain Bi-LSTM ...
-      Done. RMSE=24.03  Accuracy=97.80%
+      Done. RMSE=24.03  100-MAPE proxy=97.80%
 [4/4] Reading proposed model's latest saved result ...
-      Done. RMSE=15.68  Accuracy=98.58%
+      Done. RMSE=15.68  100-MAPE proxy=98.58%
 
 ==================================================
    COMPARISON SUMMARY
 ==================================================
-ARIMA                                         RMSE=42.11      Accuracy=96.2%  Latency=0.42s
-LSTM (plain)                                  RMSE=28.77      Accuracy=97.35% Latency=5.1s
-Bi-LSTM (plain)                               RMSE=24.03      Accuracy=97.8%  Latency=7.6s
-Proposed (Sentiment + Blockchain-Trust Hybrid LSTM)  RMSE=15.68  Accuracy=98.58% Latency=4.83s
+ARIMA                                         RMSE=42.11      100-MAPE proxy=96.2%  Latency=0.42s
+LSTM (plain)                                  RMSE=28.77      100-MAPE proxy=97.35% Latency=5.1s
+Bi-LSTM (plain)                               RMSE=24.03      100-MAPE proxy=97.8%  Latency=7.6s
+Proposed (Sentiment + Blockchain-Trust Hybrid LSTM)  RMSE=15.68  100-MAPE proxy=98.58% Latency=4.83s
 
 🏆 Lowest RMSE: Proposed (Sentiment + Blockchain-Trust Hybrid LSTM)
 📊 Full report saved -> comparison_reports/Model_Comparison_TCS.xlsx
 ```
 **Produces:** `comparison_reports/Model_Comparison_<Stock>.xlsx` with 2 sheets:
-- **Accuracy Metrics** — MAE / RMSE / MAPE / R² / Accuracy % / Latency for all 4 models, plus a
+- **Forecast Metrics** — MAE / RMSE / MAPE / R² / 100-MAPE proxy / Latency for all 4 models, plus a
   bar chart comparing them.
 - **Feature Comparison** — a Yes/No matrix showing that only your proposed model has sentiment
   analysis, blockchain trust scoring, smart contract verification, IPFS storage, the self-evolving

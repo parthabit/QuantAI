@@ -12,9 +12,9 @@ Problems in the old model (and the fix)
   3. Features were just Close/Sentiment/MA7. Fix: returns, MA ratios, RSI,
      volatility, sentiment (neutral if stale instead of silently re-using
      months-old values).
-  4. A single LSTM is noisy on ~400 rows. Fix: LSTM + Ridge + "no-change"
-     ensemble weighted on a validation set, so it can never be much worse
-     than the naive baseline.
+  4. A single LSTM is noisy on ~400 rows. Validation selects among LSTM,
+     Ridge, and "no-change" using price-space MAPE; the selected model is
+     refit on all known labels for the next-day forecast.
   5. Trust score was clipped to 0.95 and could not be explained. Fix: a
      transparent 0-10 score built from measurable components.
 """
@@ -75,6 +75,10 @@ def _windows(X, y, ts):
     return np.array(xs), np.array(ys)
 
 
+def _mape(actual, predicted):
+    return float(np.mean(np.abs((actual - predicted) / actual)) * 100)
+
+
 # --------------------------------------------------------------------- model
 def _build_lstm(model_type, n_feat):
     from keras.models import Sequential
@@ -119,9 +123,14 @@ def run_prediction(prices, sentiment=None, model_type="deep", seed=42):
     off = TIMESTEP - 1                               # window k ends at row k+off
     tr_end, va_end = i_tr - off, i_va - off
     lstm = _build_lstm(model_type, len(FEATURES))
-    lstm.fit(Xw[:tr_end], yw[:tr_end], validation_data=(Xw[tr_end:va_end], yw[tr_end:va_end]),
-             epochs=80, batch_size=16, verbose=0,
-             callbacks=[EarlyStopping(patience=10, restore_best_weights=True)])
+    history = lstm.fit(
+        Xw[:tr_end], yw[:tr_end],
+        validation_data=(Xw[tr_end:va_end], yw[tr_end:va_end]),
+        epochs=80, batch_size=16, verbose=0,
+        callbacks=[EarlyStopping(patience=10, restore_best_weights=True)],
+    )
+    val_losses = history.history.get("val_loss", [])
+    best_epochs = int(np.argmin(val_losses)) + 1 if val_losses else 1
     p_lstm = lstm.predict(Xw, verbose=0).ravel() * y_sd           # aligned to rows off..n-1
     rows = np.arange(off, n)
 
@@ -132,24 +141,30 @@ def run_prediction(prices, sentiment=None, model_type="deep", seed=42):
     va = (rows >= i_tr) & (rows < i_va)
     te = rows >= i_va
 
-    # ---- ensemble weights from validation MAE (naive "0 return" is a member)
+    # Select the validation candidate by price-space MAPE; never select on test data.
     cands = {"lstm": p_lstm, "ridge": p_ridge, "naive": np.zeros_like(p_lstm)}
-    inv = {k: 1.0 / (np.mean(np.abs(v[va] - y_al[va])) + 1e-9) for k, v in cands.items()}
-    tot = sum(inv.values())
-    w = {k: v / tot for k, v in inv.items()}
+    close_t = train_part["Close"].values[rows]
+    actual_val = close_t[va] * np.exp(y_al[va])
+    validation_mapes = {
+        k: _mape(actual_val, close_t[va] * np.exp(v[va]))
+        for k, v in cands.items()
+    }
+    selected_model = min(validation_mapes, key=validation_mapes.get)
+    w = {k: float(k == selected_model) for k in cands}
     p_ens = sum(w[k] * cands[k] for k in cands)
 
     # ---- test metrics in PRICE space (predict close[t+1] from data up to t)
-    close_t = train_part["Close"].values[rows]
     actual_next = close_t * np.exp(y_al)
     pred_next = close_t * np.exp(p_ens)
     naive_next = close_t
-    def mape(a, p): return float(np.mean(np.abs((a - p) / a)) * 100)
     a, p, nv = actual_next[te], pred_next[te], naive_next[te]
     mae = float(np.mean(np.abs(a - p)))
     rmse = float(np.sqrt(np.mean((a - p) ** 2)))
-    m_mape, naive_mape = mape(a, p), mape(a, nv)
-    dir_acc = float(np.mean(np.sign(p_ens[te]) == np.sign(y_al[te])) * 100)
+    m_mape, naive_mape = _mape(a, p), _mape(a, nv)
+    if selected_model == "naive":
+        dir_acc = float("nan")
+    else:
+        dir_acc = float(np.mean(np.sign(p_ens[te]) == np.sign(y_al[te])) * 100)
     ss_res, ss_tot = np.sum((a - p) ** 2), np.sum((a - a.mean()) ** 2)
     r2 = float(1 - ss_res / ss_tot)
 
@@ -167,9 +182,8 @@ def run_prediction(prices, sentiment=None, model_type="deep", seed=42):
     coverage = float(np.mean(hits) * 100)
     q_lo, q_hi = np.quantile(resid[-W:], [0.10, 0.90])
 
-    # ---- the two predictions we show the user
-    def predict_from(idx_end):
-        """Return ensemble log-return forecast using data up to row idx_end (full feature frame)."""
+    # Keep the latest-close backtest tied to the original holdout-trained model.
+    def predict_holdout_from(idx_end):
         sub = feat.iloc[:idx_end + 1]
         xs = sx.transform(sub[FEATURES].values)
         pl = lstm.predict(xs[-TIMESTEP:].reshape(1, TIMESTEP, -1), verbose=0)[0, 0] * y_sd
@@ -177,8 +191,32 @@ def run_prediction(prices, sentiment=None, model_type="deep", seed=42):
         return w["lstm"] * pl + w["ridge"] * pr
 
     last_idx = len(feat) - 1
-    ret_next = predict_from(last_idx)
-    ret_back = predict_from(last_idx - 1)            # forecast made one day earlier for the last close
+    ret_back = predict_holdout_from(last_idx - 1)     # forecast made one day earlier for the last close
+
+    # The holdout model above is intentionally trained on only the first 70%
+    # of history. Refit the validation-selected model on all known labels for
+    # the next-day forecast; the final feature row has no target yet.
+    final_sx = StandardScaler().fit(Xf)
+    final_y_sd = y.std() or 1e-3
+    final_Xs = final_sx.transform(Xf)
+    if selected_model == "lstm":
+        final_Xw, final_yw = _windows(final_Xs, y / final_y_sd, TIMESTEP)
+        final_lstm = _build_lstm(model_type, len(FEATURES))
+        final_lstm.fit(final_Xw, final_yw, epochs=best_epochs, batch_size=16, verbose=0)
+    elif selected_model == "ridge":
+        final_ridge = Ridge(alpha=50.0).fit(final_Xs, y)
+
+    sub = feat[FEATURES].values
+    final_features = final_sx.transform(sub)
+    if selected_model == "lstm":
+        ret_next = final_lstm.predict(
+            final_features[-TIMESTEP:].reshape(1, TIMESTEP, -1), verbose=0
+        )[0, 0] * final_y_sd
+    elif selected_model == "ridge":
+        ret_next = final_ridge.predict(final_features[-1:])[0]
+    else:
+        ret_next = 0.0
+
     last_close = float(last_known["Close"])
     prev_close = float(feat["Close"].iloc[-2])
 
@@ -192,6 +230,8 @@ def run_prediction(prices, sentiment=None, model_type="deep", seed=42):
         "metrics": {"MAE": mae, "RMSE": rmse, "MAPE": m_mape, "Naive_MAPE": naive_mape,
                     "R2": r2, "Direction_Acc": dir_acc, "Band_Coverage": coverage,
                     "Accuracy": 100 - m_mape},
+        "selected_model": selected_model,
+        "validation_mape": validation_mapes[selected_model],
         "weights": w, "sentiment_age_days": sent_age, "feat": feat,
         "test_dates": feat["Date"].values[rows + 1][te], "test_pred": p, "test_actual": a,
         "n_train": int(i_tr), "n_test": int(te.sum()),
@@ -226,7 +266,7 @@ def compute_trust_score(result, refreshed, live, market, ledger_ok=True):
 
       Price verified vs exchange   25%  stored price == live NSE quote
       Data freshness               15%  latest row = latest exchange session
-      Accuracy (unseen test data)  20%  100-MAPE mapped 95%->0 .. 100%->10
+      MAPE-based fit               20%  100-MAPE mapped 95%->0 .. 100%->10
       Not worse than naive         15%  MAPE <= 'tomorrow = today' MAPE
       Band calibration             15%  the 80% band really holds ~80%
       Sentiment freshness           5%
@@ -252,7 +292,7 @@ def compute_trust_score(result, refreshed, live, market, ledger_ok=True):
     ledger = 1.0 if ledger_ok else 0.0
 
     parts = {"Price verified": (0.25, ver), "Data freshness": (0.15, fresh),
-             "Accuracy": (0.20, acc), "Not worse than naive": (0.15, skill),
+             "MAPE-based fit": (0.20, acc), "Not worse than naive": (0.15, skill),
              "Band calibration": (0.15, calib), "Sentiment freshness": (0.05, sent),
              "Ledger integrity": (0.05, ledger)}
     score = 10 * sum(w * v for w, v in parts.values())

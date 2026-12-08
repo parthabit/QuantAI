@@ -8,7 +8,7 @@ reports/system_performance_report.csv) and puts everything side-by-side
 in one Excel workbook:
 
     comparison_reports/Model_Comparison_<STOCK>.xlsx
-        Sheet 1 "Accuracy Metrics"   -> MAE / RMSE / MAPE / R2 / Accuracy / Latency
+        Sheet 1 "Forecast Metrics"   -> MAE / RMSE / MAPE / R2 / 100-MAPE proxy / Latency
         Sheet 2 "Feature Comparison" -> which model has sentiment analysis,
                                          blockchain trust scoring, smart
                                          contract verification, IPFS storage,
@@ -105,10 +105,10 @@ def load_proposed_model_metrics(friendly_name: str):
 def build_excel_report(friendly_name: str, results: list):
     wb = Workbook()
 
-    # ---- Sheet 1: Accuracy Metrics ----
+    # ---- Sheet 1: Forecast Metrics ----
     ws1 = wb.active
-    ws1.title = "Accuracy Metrics"
-    headers = ["Model", "MAE", "RMSE", "MAPE (%)", "R2 Score", "Accuracy (%)", "Latency (Sec)"]
+    ws1.title = "Forecast Metrics"
+    headers = ["Model", "MAE", "RMSE", "MAPE (%)", "R2 Score", "100-MAPE proxy (%)", "Latency (Sec)"]
     ws1.append(headers)
     for cell in ws1[1]:
         cell.font = Font(bold=True, color="FFFFFF")
@@ -123,11 +123,11 @@ def build_excel_report(friendly_name: str, results: list):
 
     # ---- Chart: RMSE and Accuracy comparison ----
     chart = BarChart()
-    chart.title = f"{friendly_name}: Model Comparison (lower RMSE / higher Accuracy = better)"
+    chart.title = f"{friendly_name}: RMSE and 100-MAPE proxy comparison"
     chart.y_axis.title = "Value"
     chart.x_axis.title = "Model"
     data = Reference(ws1, min_col=3, max_col=3, min_row=1, max_row=ws1.max_row)   # RMSE
-    data2 = Reference(ws1, min_col=6, max_col=6, min_row=1, max_row=ws1.max_row)  # Accuracy %
+    data2 = Reference(ws1, min_col=6, max_col=6, min_row=1, max_row=ws1.max_row)  # 100-MAPE proxy
     cats = Reference(ws1, min_col=1, min_row=2, max_row=ws1.max_row)
     chart.add_data(data, titles_from_data=True)
     chart.add_data(data2, titles_from_data=True)
@@ -176,15 +176,15 @@ def main():
 
     print("\n[1/4] Running ARIMA ...")
     results.append(run_arima(close_prices))
-    print(f"      Done. RMSE={results[-1]['RMSE']}  Accuracy={results[-1]['Accuracy_%']}%")
+    print(f"      Done. RMSE={results[-1]['RMSE']}  100-MAPE proxy={results[-1]['Accuracy_%']}%")
 
     print("[2/4] Running plain LSTM ...")
     results.append(run_lstm(close_prices))
-    print(f"      Done. RMSE={results[-1]['RMSE']}  Accuracy={results[-1]['Accuracy_%']}%")
+    print(f"      Done. RMSE={results[-1]['RMSE']}  100-MAPE proxy={results[-1]['Accuracy_%']}%")
 
     print("[3/4] Running plain Bi-LSTM ...")
     results.append(run_bilstm(close_prices))
-    print(f"      Done. RMSE={results[-1]['RMSE']}  Accuracy={results[-1]['Accuracy_%']}%")
+    print(f"      Done. RMSE={results[-1]['RMSE']}  100-MAPE proxy={results[-1]['Accuracy_%']}%")
 
     print("[4/4] Reading proposed model's latest saved result ...")
     proposed = load_proposed_model_metrics(friendly_name)
@@ -193,7 +193,7 @@ def main():
         print(f"      Run FINAL YEAR PROJ.py and select {friendly_name} at least once, then re-run this script.")
         return
     results.append(proposed)
-    print(f"      Done. RMSE={proposed['RMSE']}  Accuracy={proposed['Accuracy_%']}%")
+    print(f"      Done. RMSE={proposed['RMSE']}  100-MAPE proxy={proposed['Accuracy_%']}%")
 
     out_path = build_excel_report(friendly_name, results)
 
@@ -201,7 +201,8 @@ def main():
     print("   COMPARISON SUMMARY")
     print("=" * 50)
     for r in results:
-        print(f"{r['Model']:<45} RMSE={r['RMSE']:<10} Accuracy={r['Accuracy_%']}%  Latency={r['Latency_Sec']}s")
+        print(f"{r['Model']:<45} RMSE={r['RMSE']:<10} "
+              f"100-MAPE proxy={r['Accuracy_%']}%  Latency={r['Latency_Sec']}s")
 
     best = min(results, key=lambda r: r["RMSE"])
     print(f"\n🏆 Lowest RMSE: {best['Model']}")
