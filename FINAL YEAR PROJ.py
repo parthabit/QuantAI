@@ -81,18 +81,31 @@ def log_to_excel(sheet, run_ts, last_date, last_close, base_today, sent_today,
     path = os.path.join(base_path, "reports", "LSTM_Sentiment_Comparison.xlsx")
     cols = ["Timestamp", "Date", "Actual Closing Price", "LSTM Predicted Price",
             "Sentiment + LSTM Predicted Price", "Difference"]
+    sheet_aliases = {"LTMindtree": "LTIMindtree"} if sheet == "LTIMindtree" else {}
     rows = pd.DataFrame([
         [run_ts, last_date, round(last_close, 2), round(base_today, 2), round(sent_today, 2),
          round(last_close - sent_today, 2)],
         [run_ts, target_date, "WAITING", round(base_next, 2), round(sent_next, 2), None]], columns=cols)
     try:
         if os.path.exists(path):
-            old = pd.read_excel(path, sheet_name=sheet) if sheet in load_workbook(path).sheetnames \
-                else pd.DataFrame(columns=cols)
+            workbook = load_workbook(path)
+            parts = []
+            for source_sheet in [sheet] + list(sheet_aliases.keys()):
+                if source_sheet in workbook.sheetnames:
+                    part = pd.read_excel(path, sheet_name=source_sheet)
+                    if len(part):
+                        parts.append(part)
+            old = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=cols)
         else:
             old = pd.DataFrame(columns=cols)
         if len(old):
-            old["Date"] = pd.to_datetime(old["Date"]).dt.strftime("%Y-%m-%d")
+            old["Timestamp"] = pd.to_datetime(old["Timestamp"], errors="coerce")
+            old["_Run_Date"] = old["Timestamp"].dt.strftime("%Y-%m-%d")
+            latest_batch = old.groupby("_Run_Date", dropna=True)["Timestamp"].transform("max")
+            old = old[old["_Run_Date"].isna() | (old["Timestamp"] == latest_batch)]
+            old = old.drop(columns="_Run_Date")
+            old["Timestamp"] = old["Timestamp"].dt.strftime("%Y-%m-%d %H:%M:%S")
+            old["Date"] = pd.to_datetime(old["Date"], errors="coerce").dt.strftime("%Y-%m-%d")
             real = prices.assign(D=prices["Date"].dt.strftime("%Y-%m-%d")).set_index("D")["Close"]
             for i in old.index[old["Actual Closing Price"].astype(str) == "WAITING"]:
                 d = old.at[i, "Date"]
@@ -100,12 +113,22 @@ def log_to_excel(sheet, run_ts, last_date, last_close, base_today, sent_today,
                     old.at[i, "Actual Closing Price"] = round(float(real[d]), 2)
                     old.at[i, "Difference"] = round(float(real[d]) - float(old.at[i, "Sentiment + LSTM Predicted Price"]), 2)
             old = old[~old["Date"].isin([last_date, target_date])]
-        out = pd.concat([old, rows], ignore_index=True)
+        old = pd.concat([old, rows], ignore_index=True)
+        old = old.dropna(subset=["Date"])
+        old = old.sort_values("Date").drop_duplicates(subset=["Date"], keep="last")
+        old = old.sort_values("Date").reset_index(drop=True)
+        out = old
         if os.path.exists(path):
             with pd.ExcelWriter(path, engine="openpyxl", mode="a", if_sheet_exists="replace") as w:
                 out.to_excel(w, index=False, sheet_name=sheet)
         else:
             out.to_excel(path, index=False, sheet_name=sheet)
+        if sheet_aliases:
+            workbook = load_workbook(path)
+            for alias in sheet_aliases:
+                if alias in workbook.sheetnames:
+                    workbook.remove(workbook[alias])
+            workbook.save(path)
         print("📊 Successfully updated: reports/LSTM_Sentiment_Comparison.xlsx")
     except Exception as e:
         print(f"❌ Excel Logging Error: {e}")
@@ -245,6 +268,8 @@ while True:
         df_p = pd.DataFrame([perf])
         if os.path.exists(pp):
             df_p = pd.concat([pd.read_csv(pp), df_p], ignore_index=True)   # keeps history, adds new columns
+        df_p["_Run_Date"] = df_p["Timestamp"].astype(str).str.strip().str[:10]
+        df_p = df_p.drop_duplicates(subset=["Stock", "_Run_Date"], keep="last").drop(columns="_Run_Date")
         df_p.to_csv(pp, index=False)
         if len(df_p) > 1:
             plt.figure(figsize=(8, 5))
