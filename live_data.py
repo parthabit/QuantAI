@@ -206,6 +206,14 @@ def load_sentiment(ticker):
 
 def next_trading_day(date):
     d = pd.to_datetime(date) + timedelta(days=1)
-    while d.weekday() >= 5:
+    holidays = set()
+    holidays_path = os.path.join(SENTIMENT_DIR, "nse_holidays.csv")
+    if os.path.exists(holidays_path):
+        try:
+            holiday_df = pd.read_csv(holidays_path)
+            holidays = set(pd.to_datetime(holiday_df.iloc[:, 0], errors="coerce").dropna().dt.date)
+        except Exception:
+            holidays = set()
+    while d.weekday() >= 5 or d.date() in holidays:
         d += timedelta(days=1)
     return d
