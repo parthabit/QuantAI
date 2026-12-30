@@ -1,0 +1,41 @@
+{
+  "stock": "Infosys",
+  "ticker": "INFY.NS",
+  "block_record": {
+    "Stock": "Infosys",
+    "Actual": 1088.0,
+    "Predicted": 1077.88,
+    "TrustScore": 9.01,
+    "Secure_Cipher": "U1RPQ0s6SW5mb3N5c3xQUklDRToxMDc3Ljg4fFRSVVNUOjkuMDEvMTA=",
+    "Integrity": "VERIFIED"
+  },
+  "reputation": 0.9881,
+  "smart_contract": {
+    "TxIndex": 672,
+    "Timestamp": "2026-12-30 22:16:35",
+    "Stock": "Infosys",
+    "Predicted": 1077.88,
+    "Actual": 1088.0,
+    "Error_Pct": 0.93,
+    "Reputation_At_Submit": 0.9881,
+    "Contract_Function": "verifyPrediction()",
+    "Status": "APPROVED",
+    "Gas_Used": 21000,
+    "Payload_Hash": "3e1753a1fbfc1534b8d515a43114671de631016c94c53fb2984828e905921227",
+    "Prev_Hash": "00ebff9fbf279ba1f164a0b2ecd9a3a27c3991aee116d971c2afa3c4c284dad6",
+    "Block_Hash": "518e3a6898873de3ea0096f569309b1bff9782947e56c9cae246c782edcafd6b"
+  },
+  "trust_intelligence": {
+    "Node": "Infosys",
+    "Timestamp": "2026-12-30 22:16:35",
+    "Error_Pct": 0.5657,
+    "Consistency": 0.9374,
+    "Anomaly": 0.2909,
+    "Reputation": 0.9881,
+    "Trust_Intelligence_Score": 0.9776,
+    "Weight_Consistency": 0.0778,
+    "Weight_Anomaly": 0.0226,
+    "Weight_Reputation": 0.8997
+  },
+  "manipulation_alerts": []
+}

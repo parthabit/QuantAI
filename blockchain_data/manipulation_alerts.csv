@@ -175,3 +175,6 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-12-28 21:37:26,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"56.72% run-up over 30 days, followed by a reversal"
 2026-12-29 22:12:37,Wipro,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=3.02 with negligible matching price move (0.03%)
 2026-12-29 22:12:46,Tech Mahindra,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=3.35 with negligible matching price move (0.12%)
+2026-12-30 22:16:54,Tech Mahindra,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=2.87 with negligible matching price move (0.12%)
+2026-12-30 22:17:56,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"16.82% run-up over 30 days, followed by a reversal"
+2026-12-30 22:18:07,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"59.17% run-up over 30 days, followed by a reversal"
