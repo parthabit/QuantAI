@@ -178,3 +178,5 @@ Timestamp,Stock,Alert_Type,Severity,Details
 2026-12-30 22:16:54,Tech Mahindra,SENTIMENT_ATTACK_SUSPECTED,MEDIUM,Sentiment z-score=2.87 with negligible matching price move (0.12%)
 2026-12-30 22:17:56,Sasken,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"16.82% run-up over 30 days, followed by a reversal"
 2026-12-30 22:18:07,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"59.17% run-up over 30 days, followed by a reversal"
+2026-12-31 22:03:00,Policy Bazaar,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"22.34% run-up over 30 days, followed by a reversal"
+2026-12-31 22:03:18,Quick Heal,PUMP_AND_DUMP_SUSPECTED,MEDIUM,"45.05% run-up over 30 days, followed by a reversal"
